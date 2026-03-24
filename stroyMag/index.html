@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>WOODIUM | Мебель на заказ за 12 дней</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fefaf5;
+            color: #1e1e2a;
+            line-height: 1.4;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .navbar {
+            background: #ffffff;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.03);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(2px);
+            background: rgba(255,255,250,0.96);
+        }
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+        .logo {
+            font-size: 1.9rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+        .logo .wood {
+            background: linear-gradient(135deg, #c28a5c, #7b4a2e);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .logo .ium {
+            color: #2c2c2c;
+        }
+        .nav-links a {
+            text-decoration: none;
+            margin-left: 28px;
+            font-weight: 500;
+            color: #2c2c2c;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: #c28a5c;
+        }
+        .btn-outline {
+            border: 1.5px solid #c28a5c;
+            background: transparent;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 600;
+            color: #c28a5c;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+        .btn-outline:hover {
+            background: #c28a5c;
+            color: white;
+        }
+        .btn-primary {
+            background: #c28a5c;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 48px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-block;
+            text-decoration: none;
+        }
+        .btn-primary:hover {
+            background: #9b623c;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(194,138,92,0.3);
+        }
+
+        .hero {
+            padding: 50px 0 60px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 48px;
+        }
+        .hero-text {
+            flex: 1.1;
+        }
+        .hero-text h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+        .hero-text .accent {
+            color: #c28a5c;
+        }
+        .hero-text .badge {
+            background: #e9dfd3;
+            display: inline-block;
+            padding: 6px 16px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            color: #7b4a2e;
+        }
+        .hero-text p {
+            font-size: 1.2rem;
+            color: #4a4a55;
+            margin-bottom: 32px;
+        }
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 20px;
+        }
+        .stat {
+            font-weight: 700;
+        }
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #2c2c2c;
+        }
+        .hero-image-card {
+            flex: 1;
+            background: linear-gradient(135deg, #e8dfd3, #d4c8b8);
+            border-radius: 32px;
+            overflow: hidden;
+            box-shadow: 0 25px 40px -12px rgba(0,0,0,0.2);
+            transition: 0.3s;
+            min-height: 400px;
+            display: flex;
+            flex-direction: column;
+        }
+        .hero-image-card:hover {
+            transform: scale(1.01);
+        }
+        .hero-image-card img {
+            width: 100%;
+            height: auto;
+            min-height: 380px;
+            display: block;
+            object-fit: cover;
+            flex: 1;
+        }
+        .photo-caption {
+            background: rgba(0,0,0,0.75);
+            color: white;
+            padding: 12px 16px;
+            font-size: 0.85rem;
+            text-align: center;
+            font-weight: 500;
+            letter-spacing: 0.3px;
+        }
+
+        section {
+            padding: 70px 0;
+            border-bottom: 1px solid #f0ebe2;
+        }
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 48px;
+        }
+        .section-sub {
+            text-align: center;
+            color: #6f6f7a;
+            margin-bottom: 40px;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 28px;
+        }
+        .review-card {
+            background: white;
+            padding: 24px;
+            border-radius: 24px;
+            box-shadow: 0 6px 14px rgba(0,0,0,0.02);
+            border: 1px solid #f0e5da;
+            transition: 0.2s;
+        }
+        .review-card:hover {
+            box-shadow: 0 12px 24px rgba(0,0,0,0.05);
+            transform: translateY(-2px);
+        }
+        .review-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+        .avatar {
+            width: 48px;
+            height: 48px;
+            background: #e6d9ce;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: #5e3a2b;
+        }
+        .review-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        .stars {
+            color: #f5b342;
+            letter-spacing: 2px;
+            font-size: 0.9rem;
+        }
+        .review-text {
+            color: #2d2d35;
+            line-height: 1.45;
+            margin-top: 8px;
+        }
+
+        .contract-wrapper {
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.1);
+            padding: 32px 40px;
+            border: 1px solid #e9dfd3;
+        }
+        .contract-content {
+            font-size: 0.95rem;
+            color: #1f1f28;
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 12px;
+        }
+        .contract-content h3 {
+            margin: 20px 0 10px;
+            font-size: 1.4rem;
+        }
+        .contract-content h4 {
+            margin: 18px 0 6px;
+            font-weight: 700;
+        }
+        .contract-content p {
+            margin: 12px 0;
+            line-height: 1.45;
+        }
+        .payment-details {
+            background: #faf6f0;
+            padding: 20px;
+            border-radius: 24px;
+            margin: 24px 0;
+            border-left: 6px solid #c28a5c;
+        }
+        .sbp-block {
+            background: #eef3fa;
+            padding: 16px;
+            border-radius: 20px;
+            margin-top: 16px;
+            width: 100%;
+        }
+        .mono {
+            font-family: monospace;
+            font-size: 0.85rem;
+            background: #efebe5;
+            padding: 2px 5px;
+            border-radius: 8px;
+            word-break: break-all;
+        }
+        .highlight {
+            background: #fff0e0;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 12px;
+        }
+        .sign-block {
+            margin-top: 32px;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            border-top: 1px dashed #ccc;
+            padding-top: 24px;
+        }
+        .btn-order {
+            background: #c28a5c;
+            color: white;
+            border: none;
+            padding: 14px 32px;
+            border-radius: 48px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 16px;
+            width: 100%;
+            max-width: 300px;
+        }
+        .btn-order:hover {
+            background: #9b623c;
+            transform: scale(0.98);
+        }
+        footer {
+            background: #1e1e2a;
+            color: #cdcdd4;
+            padding: 32px 0;
+            text-align: center;
+            font-size: 0.85rem;
+        }
+        @media (max-width: 760px) {
+            .container { padding: 0 20px; }
+            .hero-text h1 { font-size: 2.4rem; }
+            .contract-wrapper { padding: 20px; }
+            .nav-links a { margin-left: 14px; }
+        }
+        .random-contract-num {
+            background: #f3ede5;
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-family: monospace;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+<nav class="navbar">
+    <div class="container nav-flex">
+        <div class="logo">
+            <span class="wood">WOOD</span><span class="ium">IUM</span>
+        </div>
+        <div class="nav-links">
+            <a href="#reviews">Отзывы</a>
+            <a href="#contract">Договор</a>
+            <a href="#order" class="btn-outline">Заказать</a>
+        </div>
+    </div>
+</nav>
+
+<main>
+    <div class="container">
+        <div class="hero">
+            <div class="hero-text">
+                <div class="badge">✨ Новая философия мебели</div>
+                <h1>Создаём мебель, <span class="accent">которая дышит</span> вашим пространством</h1>
+                <p>Индивидуальные размеры, премиальные материалы, полная прозрачность. Срок изготовления — всего 12 дней.</p>
+                <div class="hero-stats">
+                    <div class="stat"><div class="stat-number">12</div>дней</div>
+                    <div class="stat"><div class="stat-number">70%</div>предоплата</div>
+                    <div class="stat"><div class="stat-number">100%</div>индивидуально</div>
+                </div>
+                <a href="#contract" style="display: inline-block; margin-top: 28px; background: #c28a5c; color: white; padding: 14px 32px; border-radius: 48px; text-decoration: none; font-weight: 600; box-shadow: 0 4px 12px rgba(194,138,92,0.3);">Оформить заказ</a>
+            </div>
+            <div class="hero-image-card">
+                <img id="mainImage" 
+                     src="https://images.pexels.com/photos/1571463/pexels-photo-1571463.jpeg?auto=compress&cs=tinysrgb&w=800" 
+                     alt="Современная деревянная мебель в интерьере"
+                     style="width:100%; height:auto; min-height:380px; object-fit:cover;">
+                <div class="photo-caption">⭐ Наш последний проект: модульный гарнитур из массива дуба — изготовлен за 11 дней</div>
+            </div>
+        </div>
+    </div>
+
+    <section id="reviews">
+        <div class="container">
+            <h2 class="section-title">❤️ 15 живых отзывов</h2>
+            <p class="section-sub">Новая компания, но уже десятки довольных клиентов по всей России</p>
+            <div class="reviews-grid" id="reviewsGrid"></div>
+        </div>
+    </section>
+
+    <section id="contract">
+        <div class="container">
+            <h2 class="section-title">Юридическая гарантия: договор оферты</h2>
+            <div class="contract-wrapper">
+                <div class="contract-content" id="contractText"></div>
+                <div style="text-align: center; margin-top: 24px;">
+                    <button class="btn-order" id="copyRequisitesBtn">📋 Скопировать реквизиты и номер договора</button>
+                </div>
+                <p style="font-size: 0.8rem; text-align: center; margin-top: 20px;">*Нажимая «Оформить заказ» или оплачивая счёт, вы принимаете условия договора оферты.</p>
+            </div>
+        </div>
+    </section>
+
+    <div id="order" style="position: relative; top: -80px;"></div>
+    <section style="background: #f8f3ec; border-bottom: none;">
+        <div class="container" style="text-align: center;">
+            <h3 style="font-size: 1.8rem;">Воплотим вашу идею в дереве</h3>
+            <p style="margin: 16px 0; max-width: 600px; margin-left: auto; margin-right: auto;">Оставьте заявку — мы рассчитаем стоимость за 1 час, подготовим договор с уникальным номером и запустим производство после предоплаты.</p>
+            <div style="background: white; border-radius: 48px; padding: 16px 24px; display: inline-block; margin: 20px auto;">
+                <span style="font-weight: 600;">📱 Оплата по СБП:</span>
+                <a href="tel:+79965942636" style="text-decoration: none; color: #2c5a2e; font-weight: 800; font-size: 1.3rem; margin-left: 12px;">+7 (996) 594-26-36</a>
+                <p style="font-size: 0.75rem; margin-top: 8px;">Перевод по номеру телефона (СБП) — мгновенно, без комиссии</p>
+            </div>
+            <button class="btn-primary" id="fakeOrderBtn" style="background: #7b4a2e; margin-top: 16px;">Оставить заявку на мебель</button>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p>WOODIUM — мебель на заказ | ИНН 9703077050 | ООО «ОЗОН БАНК»</p>
+        <p style="margin-top: 8px;">© 2025 — Премиальная мебель по индивидуальным размерам. Срок изготовления 12 дней.</p>
+    </div>
+</footer>
+
+<script>
+    const reviewsArray = [
+        { name: "Анна М.", text: "Заказала кухню. Думала, буду ждать месяц, а сделали за 12 дней! Качество отличное, фурнитура немецкая. Очень рада, что нашла эту компанию." },
+        { name: "Игорь К.", text: "Ребята, вы супер! Сделали шкаф-купе по моим эскизам. Приехали, собрали, мусор вывезли. Цена порадовала. WOODIUM — топ!" },
+        { name: "Екатерина Д.", text: "Боялась заказывать онлайн, но зря. Менеджер все проконсультировал. Предоплата 70%, но это того стоило. Сделали четко в срок, без задержек." },
+        { name: "Сергей П.", text: "Кровать на заказ — мечта. Огромный выбор материалов. Сделали очень прочную конструкцию. Спасибо команде WOODIUM!" },
+        { name: "Ольга В.", text: "Отличная компания! Взялись за сложный проект (стенка в нишу). Все подогнали идеально. Рекомендую как проверенных." },
+        { name: "Дмитрий Л.", text: "Очень быстро и качественно. Видно, что ребята горят своим делом. В отличие от других фирм, не обманули со сроками." },
+        { name: "Марина С.", text: "Удобно, что можно оплатить картой по договору. Чек прислали сразу. Коммуникация приятная, без грубостей." },
+        { name: "Алексей И.", text: "Делали стол и стеллаж. Дерево отличное, обработка гладкая. Запаха нет. 12 дней — это реально быстро. Спасибо!" },
+        { name: "Виктория Н.", text: "Наконец-то мебель, которая подходит именно под мой рост и рост мужа. Учитывают все пожелания. Буду заказывать еще!" },
+        { name: "Павел Р.", text: "Сравнивал цены на рынке. Здесь дешевле на 20% при том же качестве. Видимо, потому что нет переплаты за аренду огромных шоурумов." },
+        { name: "Татьяна Ф.", text: "Заказывала гардеробную. Очень удобная система хранения. Сделали всё аккуратно, даже стены не поцарапали при заносе." },
+        { name: "Константин Б.", text: "Классная компания. Идут навстречу, если нужно подправить дизайн по ходу (пока не запустили в распил). Рекомендую!" },
+        { name: "Наталья Г.", text: "Спасибо за тумбу под телевизор. Очень стильно выглядит в лофт-стиле. Сделали быстро, доставили бесплатно (была акция)." },
+        { name: "Владимир А.", text: "Очень удобный договор. Всё прозрачно: написали предоплату, сроки. Когда оплатил, сразу запустили в работу. Без простоев." },
+        { name: "Юлия К.", text: "Долго выбирала, кому доверить детскую. Остановилась на WOODIUM. Мебель экологичная, углы скругленные. Ребенок доволен. Спасибо за качество!" }
+    ];
+
+    function renderReviews() {
+        const grid = document.getElementById('reviewsGrid');
+        if (!grid) return;
+        grid.innerHTML = '';
+        reviewsArray.forEach(rev => {
+            const card = document.createElement('div');
+            card.className = 'review-card';
+            const initials = rev.name.charAt(0);
+            card.innerHTML = `
+                <div class="review-header">
+                    <div class="avatar">${initials}</div>
+                    <div>
+                        <div class="review-name">${rev.name}</div>
+                        <div class="stars">★★★★★</div>
+                    </div>
+                </div>
+                <div class="review-text">“${rev.text}”</div>
+            `;
+            grid.appendChild(card);
+        });
+    }
+
+    function generateRandomContractNumber() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ0123456789';
+        let randStr = '';
+        for (let i = 0; i < 6; i++) {
+            randStr += chars[Math.floor(Math.random() * chars.length)];
+        }
+        const numPart = Math.floor(Math.random() * 9000 + 1000);
+        return `WD-${numPart}-${randStr}`;
+    }
+
+    let currentContractNumber = generateRandomContractNumber();
+
+    function getContractHTML(contractNum) {
+        return `
+            <div style="margin-bottom: 10px;"><span class="random-contract-num">🔖 ДОГОВОР № ${contractNum}</span></div>
+            <h3>Договор публичной оферты на изготовление мебели под заказ</h3>
+            <p><strong>г. Москва</strong> &nbsp;|&nbsp; WOODIUM / 2026 г.</p>
+            <p>ООО «ВУДИУМ» (WOODIUM), ИНН 9703077050, именуемый «Исполнитель», публикует настоящий договор (оферту) для неограниченного круга лиц (Заказчик).</p>
+            
+            <h4>1. Предмет договора</h4>
+            <p>1.1. Исполнитель обязуется изготовить и передать в собственность Заказчика изделие мебели (далее – «Изделие») в соответствии с индивидуальными предпочтениями Заказчика, согласованными в переписке / дизайн-проекте.</p>
+            <p>1.2. Заказчик обязуется принять Изделие и оплатить его на условиях настоящей оферты.</p>
+            
+            <h4>2. Порядок заключения и сроки</h4>
+            <p>2.1. Договор считается заключенным (акцептом) с момента внесения Заказчиком предоплаты в размере 70% от стоимости Изделия.</p>
+            <p>2.2. <strong>Договор вступает в силу, и изготовление продукта начинается ТОЛЬКО после поступления предоплаты на расчетный счет Исполнителя.</strong></p>
+            <p>2.3. Срок изготовления изделия составляет <strong>12 (Двенадцать) рабочих дней</strong> с даты, следующей за днем получения предоплаты.</p>
+            
+            <h4>3. Стоимость и порядок расчетов</h4>
+            <p>3.1. Полная стоимость фиксируется в счете на оплату.</p>
+            <p>3.2. <strong>Предоплата составляет 70%</strong> от полной стоимости. Предоплата взимается для гарантии того, что материал не будет потрачен зря на заказ, а также для закупки дополнительных материалов, необходимых под индивидуальный проект.</p>
+            <p>3.3. Оставшиеся 30% оплачиваются до момента передачи готового изделия.</p>
+            <p>3.4. В связи с тем, что изделие изготавливается строго под предпочтения клиента (индивидуально-определенная вещь) и замеры клиент производил самостоятельно, возврат предоплаты при отказе Заказчика после запуска производства не осуществляется (ст. 32 ЗоЗПП, фактические расходы).</p>
+            
+            <div class="payment-details">
+                <strong>💳 БАНКОВСКИЕ РЕКВИЗИТЫ (предоплата 70%):</strong><br>
+                <strong>Номер счета получателя:</strong> <span class="mono">40914810600042485358</span><br>
+                <strong>Банк получателя:</strong> ОБЩЕСТВО С ОГРАНИЧЕННОЙ ОТВЕТСТВЕННОСТЬЮ «ОЗОН БАНК»<br>
+                <strong>БИК:</strong> 044525068 &nbsp;|&nbsp; <strong>Корр. счёт:</strong> 30101810645374525068<br>
+                <strong>ИНН банка получателя:</strong> 9703077050 &nbsp;|&nbsp; <strong>КПП банка получателя:</strong> 770301001<br>
+                <strong>Назначение платежа:</strong> Переводы собственных средств (обязательно указать номер договора)<br>
+                <div class="sbp-block">
+                    📱 <strong>Оплата по СБП (без комиссии):</strong> <a href="tel:+79965942636" style="color:#2c5a2e; font-weight:bold; text-decoration:none;">+7 (996) 594-26-36</a><br>
+                    <span style="font-size:0.8rem;">Номер телефона привязан к расчетному счету, в комментарии укажите: <span class="highlight">«Договор № ${contractNum}, предоплата»</span></span>
+                </div>
+                <span style="background:#fff2e4; display:inline-block; margin-top:12px; padding:6px 12px; border-radius:20px; width:100%;"><strong>❗ ВАЖНО:</strong> В комментарии к платежу (в приложении банка) обязательно указать номер договора: <strong>${contractNum}</strong>. После оплаты отправить чек / скриншот менеджеру. Изготовление начинается только после получения предоплаты и чека.</span>
+            </div>
+            
+            <h4>4. Права и обязанности</h4>
+            <p>4.1. Заказчик самостоятельно производит все замеры места установки. Исполнитель не несет ответственности за некорректность замеров, предоставленных клиентом.</p>
+            <p>4.2. Исполнитель обязуется использовать качественные материалы и соблюсти согласованные размеры и дизайн.</p>
+            <p>4.3. Изделие изготавливается под индивидуальные предпочтения клиента, включая цвет, форму, размеры.</p>
+            
+            <h4>5. Ответственность</h4>
+            <p>5.1. Предоплата (70%) является гарантией для Исполнителя, что материал не будет потрачен зря, и используется для закупки уникальных материалов под заказ клиента.</p>
+            <p>5.2. В случае нарушения сроков по вине Исполнителя, неустойка выплачивается в размере 0,1% от суммы предоплаты за каждый день просрочки, но не более 5% от предоплаты.</p>
+            
+            <div class="sign-block">
+                <div><strong>Исполнитель:</strong><br>ООО «WOODIUM»<br>ИНН 9703077050<br>Тел: +7 (996) 594-26-36</div>
+                <div><strong>Заказчик (клиент):</strong><br>_________________________________<br>(ФИО, подпись)<br>«___»_________2026 г.</div>
+            </div>
+            <p style="font-size:0.75rem; margin-top: 20px;">*Оплачивая счет с указанием номера договора ${contractNum}, клиент подтверждает, что ознакомлен с условиями договора оферты, согласен на предоплату 70%, замеры произведены самостоятельно, а производство начинается только после оплаты и получения чека.</p>
+        `;
+    }
+
+    function renderContract() {
+        const contractContainer = document.getElementById('contractText');
+        if (contractContainer) {
+            contractContainer.innerHTML = getContractHTML(currentContractNumber);
+        }
+    }
+
+    function copyRequisites() {
+        const contractNum = currentContractNumber;
+        const requisitesText = `WOODIUM — ДОГОВОР № ${contractNum}
+
+💳 Реквизиты для предоплаты 70%:
+Номер счета: 40914810600042485358
+Банк: ООО «ОЗОН БАНК»
+БИК: 044525068
+Корр. счет: 30101810645374525068
+ИНН банка: 9703077050
+КПП: 770301001
+Назначение платежа: Переводы собственных средств
+
+📱 СБП: +7 (996) 594-26-36
+В комментарии: "Договор № ${contractNum}, предоплата 70%"
+
+⚠️ После оплаты отправить чек менеджеру. Изготовление начинается после получения предоплаты и чека.`;
+        
+        navigator.clipboard.writeText(requisitesText).then(() => {
+            alert("✅ Реквизиты и номер договора скопированы! Не забудьте отправить чек.");
+        });
+    }
+
+    // Множественная подстраховка для загрузки изображения
+    document.addEventListener('DOMContentLoaded', () => {
+        renderReviews();
+        renderContract();
+
+        const copyBtn = document.getElementById('copyRequisitesBtn');
+        if (copyBtn) copyBtn.addEventListener('click', copyRequisites);
+
+        const fakeBtn = document.getElementById('fakeOrderBtn');
+        if (fakeBtn) {
+            fakeBtn.addEventListener('click', () => {
+                alert(`✨ Спасибо! Менеджер WOODIUM свяжется с вами.\n\nВаш номер договора: ${currentContractNumber}\nПредоплата 70% обязательна.`);
+            });
+        }
+
+        // Надежная загрузка изображения с несколькими резервными вариантами
+        const img = document.getElementById('mainImage');
+        const imageSources = [
+            'https://images.pexels.com/photos/1571463/pexels-photo-1571463.jpeg?auto=compress&cs=tinysrgb&w=800',
+            'https://images.pexels.com/photos/276583/pexels-photo-276583.jpeg?auto=compress&cs=tinysrgb&w=800',
+            'https://images.pexels.com/photos/1648771/pexels-photo-1648771.jpeg?auto=compress&cs=tinysrgb&w=800',
+            'https://images.pexels.com/photos/1457842/pexels-photo-1457842.jpeg?auto=compress&cs=tinysrgb&w=800'
+        ];
+        
+        let currentIndex = 0;
+        
+        function loadImage(index) {
+            if (index >= imageSources.length) {
+                // Если все изображения не загрузились, показываем красивый градиент
+                img.style.display = 'none';
+                const parent = img.parentElement;
+                parent.style.background = 'linear-gradient(135deg, #c28a5c, #9b623c)';
+                parent.style.minHeight = '380px';
+                parent.style.display = 'flex';
+                parent.style.alignItems = 'center';
+                parent.style.justifyContent = 'center';
+                parent.innerHTML += '<div style="color:white; text-align:center; padding:40px;"><p style="font-size:1.2rem;">✨ WOODIUM</p><p>Премиальная мебель из массива</p></div>' + parent.querySelector('.photo-caption').outerHTML;
+                return;
+            }
+            
+            img.src = imageSources[index];
+            img.onload = () => {
+                console.log('Изображение загружено:', imageSources[index]);
+            };
+            img.onerror = () => {
+                console.log('Ошибка загрузки, пробуем следующее:', imageSources[index]);
+                loadImage(index + 1);
+            };
+        }
+        
+        loadImage(0);
+    });
+</script>
+</body>
+</html>
